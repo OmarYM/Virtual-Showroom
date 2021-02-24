@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c789d55c4f1cff34799abba03737e8f7, type: 3}
+  m_Name: ftGlobalStorage
+  m_EditorClassIdentifier: 
+  modifiedAssetPathList: []
+  modifiedAssetPaddingHash: 
+  modifiedMeshList: []
+  modifiedMeshPaddingList: 
+  modifiedAssets: []
+  assetList:
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidRunTurn.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidMidAir.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidJumpAndFall.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidWalk.fbx
+  - Assets/SteamVR/Models/vr_glove_model.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/BuggyBuddy/Buggy Controller.fbx
+  - Assets/SteamVR/InteractionSystem/SnapTurn/snapTurnFX.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidRunTurnSharp.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/BuggyBuddy/Lightcone.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/Models/Flower.FBX
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/JJHat.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/Models/Target.fbx
+  - Assets/SteamVR/Models/vr_glove_right_model_slim.fbx
+  - Assets/SteamVR/Models/vr_alien_hand.fbx
+  - Assets/SteamVR/Models/vr_glove_left_model_slim.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/JoeJeff.fbx
+  - Assets/SteamVR/InteractionSystem/Longbow/Models/Arrow.fbx
+  - Assets/SteamVR/InteractionSystem/Longbow/Models/Longbow.fbx
+  - Assets/SteamVR/InteractionSystem/Teleport/Models/TeleportDestination.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/JoeJeffController.fbx
+  - Assets/SteamVR/InteractionSystem/Teleport/Models/TeleportPlayAreaPieces.fbx
+  - Assets/SteamVR/Models/vr_floppyHand.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/BuggyBuddy/Buggy.fbx
+  - Assets/SteamVR/Models/vr_hand_grabposes.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/Squishy/Squishy.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidWalkTurnSharp.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidWalkTurn.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidRun.fbx
+  - Assets/SteamVR/InteractionSystem/Longbow/Models/Balloon.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidIdleJumpUp.fbx
+  - Assets/SteamVR/InteractionSystem/Teleport/Models/TeleportMarker.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/Models/Furniture.fbx
+  - Assets/SteamVR/InteractionSystem/Teleport/Models/TeleportDestinationInvalid.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/Grenade/Grenade.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidStandTurn.fbx
+  - Assets/SteamVR/InteractionSystem/Samples/JoeJeff/Animation/HumanoidIdle.fbx
+  - Assets/AVP6_Collision.fbx
+  - Assets/ArchVizPRO Interior Vol.6/3D MODEL/AVP6_Collision_VR.FBX
+  uvOverlapAssetList: 0000000000000000000000000000000000000000000000000000000000000000ffffffff0101000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101000000000000010100000000000000000000000000000101000001010000
+  xatlasWarningShown: 0
+  checkerPreviewOn: 0
+  renderSettingsBounces: 5
+  renderSettingsGISamples: 16
+  renderSettingsGIBackFaceWeight: 0
+  renderSettingsTileSize: 512
+  renderSettingsPriority: 2
+  renderSettingsTexelsPerUnit: 20
+  renderSettingsForceRefresh: 1
+  renderSettingsForceRebuildGeometry: 1
+  renderSettingsPerformRendering: 1
+  renderSettingsUserRenderMode: 0
+  renderSettingsDistanceShadowmask: 0
+  renderSettingsSettingsMode: 0
+  renderSettingsFixSeams: 1
+  renderSettingsDenoise: 1
+  renderSettingsDenoise2x: 0
+  renderSettingsEncode: 1
+  renderSettingsEncodeMode: 0
+  renderSettingsOverwriteWarning: 0
+  renderSettingsAutoAtlas: 1
+  renderSettingsUnwrapUVs: 1
+  renderSettingsMaxAutoResolution: 4096
+  renderSettingsMinAutoResolution: 16
+  renderSettingsUnloadScenes: 1
+  renderSettingsAdjustSamples: 1
+  renderSettingsGILODMode: 0
+  renderSettingsGILODModeEnabled: 1
+  renderSettingsCheckOverlaps: 0
+  renderSettingsSkipOutOfBoundsUVs: 1
+  renderSettingsHackEmissiveBoost: 1
+  renderSettingsHackIndirectBoost: 1
+  renderSettingsTempPath: 
+  renderSettingsOutPath: 
+  renderSettingsUseScenePath: 0
+  renderSettingsHackAOIntensity: 0
+  renderSettingsHackAOSamples: 16
+  renderSettingsHackAORadius: 1
+  renderSettingsShowAOSettings: 0
+  renderSettingsShowTasks: 1
+  renderSettingsShowTasks2: 0
+  renderSettingsShowPaths: 1
+  renderSettingsShowNet: 1
+  renderSettingsOcclusionProbes: 0
+  renderSettingsTexelsPerMap: 0
+  renderSettingsTexelsColor: 1
+  renderSettingsTexelsMask: 1
+  renderSettingsTexelsDir: 1
+  renderSettingsShowDirWarning: 1
+  renderSettingsRenderDirMode: 0
+  renderSettingsShowCheckerSettings: 0
+  renderSettingsSamplesWarning: 1
+  renderSettingsPrefabWarning: 1
+  renderSettingsSplitByScene: 0
+  renderSettingsUVPaddingMax: 0
+  renderSettingsBeepOnFinish: 0
+  renderSettingsExportTerrainAsHeightmap: 1
+  renderSettingsRTXMode: 0
+  renderSettingsLightProbeMode: 0
+  renderSettingsClientMode: 0
+  renderSettingsServerAddress: 127.0.0.1
+  renderSettingsUnwrapper: 0
+  renderSettingsExportTerrainTrees: 0
+  renderSettingsShowPerf: 1
+  renderSettingsSampleDiv: 1
+  renderSettingsLegacyDenoiser: 0
+  modifiedMeshPaddingArray: 
+  modifiedMeshUnwrapperArray: 
