@@ -2,20 +2,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Tile", menuName = "Tile")]
-public class Tile : ScriptableObject {
-
+[System.Serializable]
+public class TileData{
     public string tileName;
     [TextArea(15,20)]
     public string description;
 
     // Size of the tiles
-    public int width;
-    public int height;
+    public string size;
+    // public int height;
+    // public int width;
     public string color;
-    public string series;
+    public string styles;
     public string finish;
     public string texturesFolder;
-    public string materialPath;
-    public string cardPath;
+    public string dataPath;
 }

@@ -4,6 +4,7 @@ using System.IO;
 using UnityEngine;
 using UnityEditor;
 using SFB;
+using TMPro;
 
 public class importTexture : MonoBehaviour
 {
@@ -11,61 +12,29 @@ public class importTexture : MonoBehaviour
     // Create an instance of SubstanceGraph
     public Substance.Game.SubstanceGraph mySubstance;
     public List<Texture2D> textures;
+    private Texture2D originalTex;
     [SerializeField] private string tileName = "test";
+    private string tileSize;
     private string newFolderPath;
     private string[] maps = {"_BaseColorMap", "_HeightMap", "_MaskMap" , "_NormalMap"};
-    [SerializeField] private TileData _TileData = new TileData();
+    private TileData _TileData = new TileData();
 
-    public void importTile(){
-        // Open file with filter
-        var extensions = new [] {
-            new ExtensionFilter("Image Files", "PNG", "JPG", "JPEG", "TIFF", "BMP", "PSD")};
-        
-        var paths = StandaloneFileBrowser.OpenFilePanel("Open File", "", extensions, true);
-        if (paths.Length > 0) {
-            var loader = new WWW(new System.Uri(paths[0]).AbsoluteUri);
-            mySubstance.SetInputTexture("input", loader.texture);
+    public GameObject series, description, color, style, size, finish;
 
-            // queue for render
-            mySubstance.QueueForRender();
-            //render all substances async
-            mySubstance.RenderAsync();
-            Debug.Log("Done");
-            textures = mySubstance.GetGeneratedTextures();
+    public GameObject error;
 
-            CreateFolder();
-            SaveTextures();
-            saveTileData();
-        }
+    public GameObject textureForm;
+
+    public GameObject addButton;
+
+    public void importTile()
+    {
+        textures = new List<Texture2D>();
+        StartCoroutine(importT());
     }
-
-    // [MenuItem("GameObject/Create Material")]
-    // void CreateMaterial()
-    // {
-    //     Object[] generatedTextures = Resources.LoadAll("test", typeof(Texture2D));
-    //     // Create a Tile material asset
-    //     Material material = new Material(Shader.Find("HDRP/LitTessellation"));
-
-    //     //material = mySubstance.material;
-    //     //  foreach (var t in generatedTextures)
-    //     //   {
-    //     //       Debug.Log(t.name);
-            
-    //     //   }
-    //      for (int i = 0; i < generatedTextures.Length; i++){
-    //          material.SetTexture(maps[i], (Texture2D)generatedTextures[i]);
-    //          Debug.Log("set" + maps[i]);
-    //      }
-    //     //material.SetTexture(maps[0],testTex);
-    //     string fileName = "Assets/Tiles/" + tileName + ".mat";
-    //     AssetDatabase.CreateAsset(material, fileName);
-    //     Debug.Log("Material Created");
-
-    // }
 
     void CreateFolder()
     {
-        
         Debug.Log(Application.persistentDataPath);
         Debug.Log(Application.streamingAssetsPath);
         Debug.Log(Application.dataPath);
@@ -84,59 +53,122 @@ public class importTexture : MonoBehaviour
         foreach (Texture2D t in textures)
         {   
             Debug.Log(t.name);
-            if (t.name.Contains("baseColor"))
+            if (t.name.Contains("baseColor") || t.name.Contains(maps[0]))
             {
-                byte[] texBytes = t.EncodeToPNG();
-                File.WriteAllBytes(newFolderPath + "/" + tileName + maps[0] + ".png" , texBytes);
-            } else if (t.name.Contains("height")){
-                byte[] texBytes = t.EncodeToPNG();
-                File.WriteAllBytes(newFolderPath + "/" + tileName + maps[1] + ".png" , texBytes);
-            } else if (t.name.Contains("mask")){
-                byte[] texBytes = t.EncodeToPNG();
-                File.WriteAllBytes(newFolderPath + "/" + tileName + maps[2] + ".png" , texBytes);
-            } else if (t.name.Contains("normal")){
-                byte[] texBytes = t.EncodeToPNG();
-                File.WriteAllBytes(newFolderPath + "/" + tileName + maps[3] + ".png" , texBytes);
+                //byte[] texBytes = t.EncodeToPNG();
+                //File.WriteAllBytes(newFolderPath + "/" + tileName + maps[0] + ".png" , texBytes);
+                t.name = tileName + maps[0];
+                // Debug.Log(t.wrapMode);
+                // t.wrapMode = TextureWrapMode.Repeat;
+                mySubstance.Bake(t,newFolderPath + "/");
+            } else if (t.name.Contains("height") || t.name.Contains(maps[1])){
+                // byte[] texBytes = t.EncodeToPNG();
+                // File.WriteAllBytes(newFolderPath + "/" + tileName + maps[1] + ".png" , texBytes);
+                t.name = tileName + maps[1];
+                // Debug.Log(t.wrapMode);
+                // t.wrapMode = TextureWrapMode.Repeat;
+                mySubstance.Bake(t,newFolderPath + "/");
+            } else if (t.name.Contains("mask") || t.name.Contains(maps[2])){
+                // byte[] texBytes = t.EncodeToPNG();
+                // File.WriteAllBytes(newFolderPath + "/" + tileName + maps[2] + ".png" , texBytes);
+                t.name = tileName + maps[2];
+                // Debug.Log(t.wrapMode);
+                // t.wrapMode = TextureWrapMode.Repeat;
+                mySubstance.Bake(t,newFolderPath + "/");
+            } else if (t.name.Contains("normal") || t.name.Contains(maps[3])){
+                // byte[] texBytes = t.EncodeToPNG();
+                // File.WriteAllBytes(newFolderPath + "/" + tileName + maps[3] + ".png" , texBytes);
+                t.name = tileName + maps[3];
+                // Debug.Log(t.wrapMode);
+                // t.wrapMode = TextureWrapMode.Repeat;
+                mySubstance.Bake(t,newFolderPath + "/");
             }
         }
+
+        // Save Original Scan
+        byte[] tBytes = originalTex.EncodeToPNG();
+        File.WriteAllBytes(newFolderPath + "/" + tileName + "_Original.jpg", tBytes);
     }
 
-    // IEnumerator LoadTextures()
-    // {
-    //     string[] texturePaths = Directory.GetFiles(newFolderPath, "*.png");
-    //     Debug.Log(texturePaths.Length);
-    //     for (int i = 0; i < texturePaths.Length; i++)
-    //     {
-    //         Debug.Log(texturePaths[i]);
-    //         WWW www = new WWW("C:/Users/Kenan/OneDrive/Documents/YORK_YEAR4/Game_Projects/AR/Tile_Management/Assets/Tiles/test/BitmapToMat - baseColor.png");
-    //         yield return www;
-    //         generatedTextures.Add(www.texture);
-    //     }
-
-    // }
     void saveTileData()
     {
         _TileData.tileName = tileName;
-        _TileData.texturesFolder = newFolderPath;
+        _TileData.description = description.GetComponent<TMP_InputField>().text;
+        _TileData.color = color.GetComponent<TMP_InputField>().text;
+        _TileData.styles = style.GetComponent<TMP_Text>().text;
+        _TileData.size = size.GetComponent<TMP_Text>().text;
+        _TileData.finish = finish.GetComponent<TMP_Text>().text;
+
+        _TileData.texturesFolder = "Assets/Tiles/" + tileName;
+        _TileData.dataPath = "Assets/Tiles/" + tileName + ".json";
         string tile = JsonUtility.ToJson(_TileData);
         Debug.Log(tile);
-        System.IO.File.WriteAllText(newFolderPath + "/" + tileName + ".json", tile);
+        System.IO.File.WriteAllText(Application.dataPath + "/Tiles/" + tileName + ".json", tile);
+    }
+
+    IEnumerator importT()
+    {
+        tileName = series.GetComponent<TMP_InputField>().text;
+        tileSize = size.GetComponent<TMP_Text>().text;
+        Debug.Log(tileName);
+
+        if (tileName == ""){
+            error.SetActive(true);
+        } else {
+
+            // Open file with filter
+            var extensions = new [] {
+                new ExtensionFilter("Image Files", "PNG", "JPG", "JPEG", "TIFF", "BMP", "PSD")};
+            
+            var paths = StandaloneFileBrowser.OpenFilePanel("Open File", "", extensions, true);
+            if (paths.Length > 0) {
+                var loader = new WWW(new System.Uri(paths[0]).AbsoluteUri);
+                yield return loader;
+                originalTex = loader.texture;
+                mySubstance.SetInputTexture("input", originalTex);
+
+                // Set Tile size ratio and tile offset
+                if (tileSize == "20cm x 120cm"){    //1:6
+                    mySubstance.SetInputInt("X_Amount",1);
+                    mySubstance.SetInputInt("Y_Amount",6);
+                    mySubstance.SetInputFloat("English_Pattern_Offset", 0.5f);
+                } else if (tileSize == "26cm x 200cm") { //1:10
+                    mySubstance.SetInputInt("X_Amount",1);
+                    mySubstance.SetInputInt("Y_Amount",10);
+                    mySubstance.SetInputFloat("English_Pattern_Offset", 0.5f);
+                } else if (tileSize == "60cm x 120cm") { //3:6
+                    mySubstance.SetInputInt("X_Amount",3);
+                    mySubstance.SetInputInt("Y_Amount",6);
+                    mySubstance.SetInputFloat("English_Pattern_Offset", 0.5f);
+                } else if (tileSize == "120cm x 240cm"){ //6:12
+                    mySubstance.SetInputInt("X_Amount",6);
+                    mySubstance.SetInputInt("Y_Amount",12);
+                    mySubstance.SetInputFloat("English_Pattern_Offset", 0.5f);
+                } else if (tileSize == "120cm x 270cm") { //6:14
+                    mySubstance.SetInputInt("X_Amount",6);
+                    mySubstance.SetInputInt("Y_Amount",14);
+                    mySubstance.SetInputFloat("English_Pattern_Offset", 0.5f);
+                }
+                // queue for render
+                mySubstance.QueueForRender();
+                //render all substances async
+                mySubstance.RenderSync();
+
+                yield return new WaitForSeconds(1);
+
+                Debug.Log("Done");
+                textures = mySubstance.GetGeneratedTextures();
+
+                CreateFolder();
+                SaveTextures();
+                saveTileData();
+                TileDisplay.instance.SpawnTileCell(_TileData);
+                textureForm.SetActive(false);
+                addButton.SetActive(true);
+            }
+        }
     }
     
 }
-[System.Serializable]
-public class TileData{
-    public string tileName;
-    [TextArea(15,20)]
-    public string description;
 
-    // Size of the tiles
-    public int width;
-    public int height;
-    public string color;
-    public string series;
-    public string finish;
-    public string texturesFolder;
-    public string cardPath;
-}
 
