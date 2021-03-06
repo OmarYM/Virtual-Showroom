@@ -99,8 +99,8 @@ public class importTexture : MonoBehaviour
         _TileData.size = size.GetComponent<TMP_Text>().text;
         _TileData.finish = finish.GetComponent<TMP_Text>().text;
 
-        _TileData.texturesFolder = "Assets/Tiles/" + tileName;
-        _TileData.dataPath = "Assets/Tiles/" + tileName + ".json";
+        _TileData.texturesFolder = "Tiles/" + tileName;
+        _TileData.dataPath = "Tiles/" + tileName + ".json";
         string tile = JsonUtility.ToJson(_TileData);
         Debug.Log(tile);
         System.IO.File.WriteAllText(Application.dataPath + "/Tiles/" + tileName + ".json", tile);

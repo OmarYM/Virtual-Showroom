@@ -84,8 +84,13 @@ public class TileDisplay : MonoBehaviour
     {
         remove.transform.parent.gameObject.SetActive(false);
         Destroy(tileCell);
-        DeleteTextureFolder(tileData.texturesFolder);
-        File.Delete(tileData.dataPath);
+        #if UNITY_EDITOR
+            DeleteTextureFolder("Assets/" + tileData.texturesFolder);
+            File.Delete("Assets/" + tileData.dataPath);
+        #elif UNITY_STANDALONE_WIN
+            DeleteTextureFolder("Tile_Management_Data/" + tileData.texturesFolder);
+            File.Delete("Tile_Management_Data/" + tileData.dataPath);
+        #endif
     }
 
     private void DeleteTextureFolder(string texturePath)

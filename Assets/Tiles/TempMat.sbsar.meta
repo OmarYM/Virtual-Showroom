@@ -23,7 +23,7 @@ ScriptedImporter:
     materialProperties:
       shader: {fileID: 4800000, guid: 756bac9090102564582875f4c7e30202, type: 3}
       shaderKeywords: _DISPLACEMENT_LOCK_TILING_SCALE _HEIGHTMAP _MASKMAP _NORMALMAP
-        _NORMALMAP_TANGENT_SPACE _SPECULARCOLORMAP _TESSELLATION_DISPLACEMENT _VERTEX_DISPLACEMENT_LOCK_OBJECT_SCALE
+        _NORMALMAP_TANGENT_SPACE _TESSELLATION_DISPLACEMENT _VERTEX_DISPLACEMENT_LOCK_OBJECT_SCALE
       lightmapFlags: 4
       enableInstancingVariants: 0
       doubleSidedGI: 0
@@ -90,7 +90,7 @@ ScriptedImporter:
         scale: {x: 1, y: 1}
         offset: {x: 0, y: 0}
       - name: _SpecularColorMap
-        texture: {fileID: 5902720079911996518, guid: 748075ce148245145a0b34e8833b9df4, type: 3}
+        texture: {instanceID: 0}
         scale: {x: 1, y: 1}
         offset: {x: 0, y: 0}
       - name: _SubsurfaceMaskMap
@@ -420,15 +420,6 @@ ScriptedImporter:
       bImage: 1
       bNumerical: 0
       bLinear: 1
-    - outputName: glossiness
-      identifier: glossiness
-      usageName: glossiness
-      channelStr: glossiness
-      label: Glossiness
-      usage: 14
-      bImage: 1
-      bNumerical: 0
-      bLinear: 1
     - outputName: height
       identifier: height
       usageName: height
@@ -456,15 +447,6 @@ ScriptedImporter:
       bImage: 1
       bNumerical: 0
       bLinear: 1
-    - outputName: specular
-      identifier: Specular
-      usageName: specular
-      channelStr: specular
-      label: Specular
-      usage: 11
-      bImage: 1
-      bNumerical: 0
-      bLinear: 0
     - outputName: mask
       identifier: mask
       usageName: mask
@@ -485,11 +467,6 @@ ScriptedImporter:
       - sourceName: normal
         from: 0
         to: 3
-    - targetName: glossiness
-      components:
-      - sourceName: glossiness
-        from: 0
-        to: 3
     - targetName: height
       components:
       - sourceName: height
@@ -503,11 +480,6 @@ ScriptedImporter:
     - targetName: ambientOcclusion
       components:
       - sourceName: ambientOcclusion
-        from: 0
-        to: 3
-    - targetName: specular
-      components:
-      - sourceName: smoothness
         from: 0
         to: 3
     - targetName: mask
@@ -533,10 +505,6 @@ ScriptedImporter:
       wrapMode: 0
       filterMode: 1
       aniso: 1
-    - textureName: BitmapToMat - glossiness
-      wrapMode: 0
-      filterMode: 1
-      aniso: 1
     - textureName: BitmapToMat - height
       wrapMode: 0
       filterMode: 1
@@ -546,10 +514,6 @@ ScriptedImporter:
       filterMode: 1
       aniso: 1
     - textureName: BitmapToMat - ambientOcclusion
-      wrapMode: 0
-      filterMode: 1
-      aniso: 1
-    - textureName: BitmapToMat - specular
       wrapMode: 0
       filterMode: 1
       aniso: 1
@@ -573,5 +537,4 @@ ScriptedImporter:
     - {fileID: -7784616364132651561, guid: 748075ce148245145a0b34e8833b9df4, type: 3}
     - {fileID: -284762044086610389, guid: 748075ce148245145a0b34e8833b9df4, type: 3}
     - {fileID: -4306533259014381688, guid: 748075ce148245145a0b34e8833b9df4, type: 3}
-    - {fileID: 5902720079911996518, guid: 748075ce148245145a0b34e8833b9df4, type: 3}
     - {fileID: -1867512626655100216, guid: 748075ce148245145a0b34e8833b9df4, type: 3}
