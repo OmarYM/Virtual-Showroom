@@ -7,7 +7,9 @@ public class MainMenuFunctions : MonoBehaviour
 {
     public void EnterShowroom()
     {
-        SceneManager.LoadScene("Showroom");
+        //Handled by SteamVR_LoadLevel Instead
+        //SceneManager.LoadScene("Showroom");
+
         Debug.Log("Entering Showroom...");
     }
 
@@ -31,5 +33,6 @@ public class MainMenuFunctions : MonoBehaviour
     {
        
     }
+
 
 }

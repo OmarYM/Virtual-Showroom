@@ -23,7 +23,17 @@ public class PointerCollision : MonoBehaviour
         {
             button.onClick.Invoke();
             Debug.Log("Button " + e.target.name + " was clicked");
+            if (button.name.Equals("EnterVSButton"))
+            {
+                GameObject gObject = button.GetComponent<GameObject>();
+                if(gObject != null && gObject.name.Equals("Transition"))
+                {
+                    Debug.Log("Transition found");
+                    gObject.SetActive(true);
+                }
+            }
         }
+        
        
     }
 
