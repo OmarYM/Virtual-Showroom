@@ -92,12 +92,13 @@ public class importTexture : MonoBehaviour
 
     void saveTileData()
     {
-        _TileData.tileName = tileName;
         _TileData.description = description.GetComponent<TMP_InputField>().text;
         _TileData.color = color.GetComponent<TMP_InputField>().text;
         _TileData.styles = style.GetComponent<TMP_Text>().text;
         _TileData.size = size.GetComponent<TMP_Text>().text;
         _TileData.finish = finish.GetComponent<TMP_Text>().text;
+        _TileData.tileName = tileName;
+
 
         _TileData.texturesFolder = "Tiles/" + tileName;
         _TileData.dataPath = "Tiles/" + tileName + ".json";
@@ -115,6 +116,7 @@ public class importTexture : MonoBehaviour
         if (tileName == ""){
             error.SetActive(true);
         } else {
+            tileName += "-" + color.GetComponent<TMP_InputField>().text;
 
             // Open file with filter
             var extensions = new [] {

@@ -15,6 +15,7 @@ public class TileDisplay : MonoBehaviour
     public List<TileData> tiles = new List<TileData>();
     public GameObject tileInfo;
     public TMP_Text series, description, color, style, size, finish;
+    public Image img;
     public GameObject remove;
     private Texture2D originalTex;
 
@@ -67,17 +68,20 @@ public class TileDisplay : MonoBehaviour
 
     private void ShowTileInfo(GameObject tileCell, TileData tileData)
     {
-        tileInfo.SetActive(true);
         series.text = tileData.tileName;
-        description.text = tileData.description;
-        color.text = tileData.color;
-        style.text = tileData.styles;
-        size.text = tileData.size;
-        finish.text = tileData.finish;
+        description.text = "Description: " + tileData.description;
+        color.text = "Color: " + tileData.color;
+        style.text = "Style: " + tileData.styles;
+        size.text = "Size: " + tileData.size;
+        finish.text = "Finish: " + tileData.finish;
+        string imagePath = Application.dataPath + "/Tiles" + "/" + tileData.tileName + "/" + tileData.tileName + "_Original.jpg";
+        StartCoroutine(LoadTextures(imagePath, img));
 
         Button removeButton = remove.GetComponent<Button>();
         removeButton.onClick.RemoveAllListeners();
         removeButton.onClick.AddListener(() => RemoveTile(tileCell, tileData));
+
+        tileInfo.SetActive(true);
     }
 
     private void RemoveTile(GameObject tileCell, TileData tileData)
