@@ -5,10 +5,10 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
   - enabled: 1
-    path: Assets/Scenes/AVP6_Desktop_HDRP_Decals.unity
+    path: Assets/Scenes/MainMenu.unity
+    guid: f7817f322165b8849ac0f633d366fc79
+  - enabled: 1
+    path: Assets/Scenes/Showroom.unity
     guid: 81a0c5366a36d4448aefaa95a6616b29
   m_configObjects: {}
