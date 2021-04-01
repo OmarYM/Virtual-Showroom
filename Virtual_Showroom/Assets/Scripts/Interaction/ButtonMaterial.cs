@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class ButtonMaterial : MonoBehaviour
 {
     public Material tile;
+    public Vector2 size;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,5 +22,8 @@ public class ButtonMaterial : MonoBehaviour
     public void setTile()
     {
         SceneHandler.selectedTile = tile;
+        SceneHandler.tileSize = size;
+
+        Debug.Log(SceneHandler.tileSize.ToString());
     }
 }

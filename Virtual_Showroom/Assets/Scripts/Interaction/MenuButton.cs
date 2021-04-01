@@ -18,7 +18,7 @@ public class MenuButton : MonoBehaviour
     public void TriggerUp(SteamVR_Action_Boolean fromAction, SteamVR_Input_Sources fromSource)
     {
 
-        canvas.SetActive(!canvas.activeSelf);
+        canvas.GetComponent<Canvas>().enabled = !canvas.GetComponent<Canvas>().enabled;
     }
 
 

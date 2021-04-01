@@ -21,13 +21,14 @@ public class GenerateMaterial : MonoBehaviour
     void Awake()
     {
         tilePaths = Directory.GetFiles(Application.dataPath.Substring(0, Application.dataPath.Length-7) + "/Tile_Management_Data/Tiles/", "*.json");
+        //Debug.Log(tilePaths);
+
         foreach(string file in tilePaths){
             tiles.Add(readJson(file));
         }
 
         foreach(TileData tileData in tiles)
         {
-            //generatedTextures = new List<Texture2D>();
             StartCoroutine(CreateMaterial(tileData.tileName));
         }  
         StartCoroutine(WaitTillMaterialsLoaded());
@@ -45,11 +46,21 @@ public class GenerateMaterial : MonoBehaviour
     IEnumerator WaitTillMaterialsLoaded()
     {
         while (material_list.Count != tilePaths.Length){
-            Debug.Log(material_list.Count);
+            //Debug.Log(material_list.Count);
             yield return null;
         }
         Debug.Log("Done");
         SceneHandler.materials = material_list.ToArray();
+
+        foreach (TileData tileData in tiles)
+        {
+            //generatedTextures = new List<Texture2D>();
+            char[] separator = { 'm', 'x', ' ', 'c' };
+            string[] size = tileData.size.Split(separator);
+            Debug.Log(size[0] + "-" + size[5]);
+            SceneHandler.sizes.Add(new Vector2(float.Parse(size[0]), float.Parse(size[5])));
+        }
+
         loaded = true;
     }
 

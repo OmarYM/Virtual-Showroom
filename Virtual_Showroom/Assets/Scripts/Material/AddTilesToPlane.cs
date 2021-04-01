@@ -12,17 +12,19 @@ public class AddTilesToPlane : MonoBehaviour
 
 
     // Start is called before the first frame update
-    void Start()
+    void newTile()
     {
         this.gameObject.SetActive(true);
         float tileX = (float)0.05;
         float tileY = (float)0.05;
         //Debug.Log(tileX);
-        if ((SceneHandler.tileSize.x != 0 || SceneHandler.tileSize.y != 0))
+        if (SceneHandler.tileSize.x != 0 || SceneHandler.tileSize.y != 0)
         {
 
-            tileX = SceneHandler.tileSize.x;
-            tileY = SceneHandler.tileSize.y;
+            tileX = SceneHandler.tileSize.x/1000;
+            tileY = SceneHandler.tileSize.y/1000;
+
+            Debug.Log(tileX);
 
         }
 
@@ -142,20 +144,46 @@ public class AddTilesToPlane : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
     IEnumerator ChangeTiles()
     {
+
         this.GetComponent<MeshRenderer>().enabled = true;
         Transform[] allChildren = GetComponentsInChildren<Transform>(true);
 
         
         Material tmat = SceneHandler.selectedTile;
 
+        GameObject g = new GameObject();
+
         if (allChildren.Length > 2)
         {
 
             if (SceneHandler.selectedTile != allChildren[2].gameObject.GetComponent<MeshRenderer>().material)
             {
+                for (int i = allChildren.Length-1; i > 1 ; i--)
+                {
+                    Debug.Log(i);
+                    Transform child = allChildren[i];
 
+                    child.SetParent(g.transform);
+                    
+
+                }
+
+                Destroy(g);
+
+               Debug.Log(GetComponentsInChildren<Transform>(true));
+
+
+                newTile();
+
+                allChildren = GetComponentsInChildren<Transform>(true);
+
+                
 
                 for (int i = 2; i < allChildren.Length; i++)
                 {
@@ -169,8 +197,30 @@ public class AddTilesToPlane : MonoBehaviour
                 }
 
 
+                allChildren[1].gameObject.GetComponent<MeshRenderer>().enabled = true;
             }
+
+        } else {
+
+            newTile();
+
+            allChildren = GetComponentsInChildren<Transform>(true);
+
+
+            for (int i = 2; i < allChildren.Length; i++)
+            {
+
+                Transform child = allChildren[i];
+                //Debug.Log(tmat);
+                child.gameObject.GetComponent<MeshRenderer>().material = tmat;
+                child.gameObject.SetActive(true);
+                yield return new WaitForSeconds(0.00001F);
+
+            }
+
+            allChildren[1].gameObject.GetComponent<MeshRenderer>().enabled = true;
         }
+
     }
 
 
