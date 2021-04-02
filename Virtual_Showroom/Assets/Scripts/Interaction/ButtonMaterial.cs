@@ -23,6 +23,7 @@ public class ButtonMaterial : MonoBehaviour
     {
         SceneHandler.selectedTile = tile;
         SceneHandler.tileSize = size;
+        Tutorial.tileSelected = true;
 
         Debug.Log(SceneHandler.tileSize.ToString());
     }

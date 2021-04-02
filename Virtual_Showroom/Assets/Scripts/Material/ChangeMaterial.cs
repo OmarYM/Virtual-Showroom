@@ -20,6 +20,7 @@ public class ChangeMaterial : MonoBehaviour
     {
         if(SceneHandler.selectedTile != null)
             this.GetComponent<MeshRenderer>().material = SceneHandler.selectedTile;
-        
+            Tutorial.tileChanged = true;
+
     }
 }
