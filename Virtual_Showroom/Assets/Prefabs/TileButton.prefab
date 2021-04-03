@@ -78,7 +78,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Test
+  m_Text: D-TEXT
 --- !u!114 &4654719031223132836
 MonoBehaviour:
   m_ObjectHideFlags: 0

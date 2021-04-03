@@ -19,6 +19,7 @@ public class MenuButton : MonoBehaviour
     {
 
         canvas.GetComponent<Canvas>().enabled = !canvas.GetComponent<Canvas>().enabled;
+        //Debug.Log(canvas.GetComponent<Canvas>().enabled);
     }
 
 
