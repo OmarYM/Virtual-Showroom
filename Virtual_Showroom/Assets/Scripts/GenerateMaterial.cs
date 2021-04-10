@@ -20,7 +20,7 @@ public class GenerateMaterial : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        tilePaths = Directory.GetFiles(Application.dataPath.Substring(0, Application.dataPath.Length-7) + "/Tile_Management_Data/Tiles/", "*.json");
+        tilePaths = Directory.GetFiles(Application.dataPath.Substring(0,Application.dataPath.LastIndexOf("/")) + "/Tile_Management_Data/Tiles/", "*.json");
         //Debug.Log(tilePaths);
 
         foreach(string file in tilePaths){
@@ -77,7 +77,7 @@ public class GenerateMaterial : MonoBehaviour
     IEnumerator LoadTextures(string name)
     {
         List<Texture2D> generatedTextures = new List<Texture2D>();
-        string[] texturePaths = Directory.GetFiles(Application.dataPath.Substring(0, Application.dataPath.Length-7) + "/Tile_Management_Data/Tiles/" + tileName, "*.png");
+        string[] texturePaths = Directory.GetFiles(Application.dataPath.Substring(0, Application.dataPath.LastIndexOf("/")) + "/Tile_Management_Data/Tiles/" + tileName, "*.png");
         //Debug.Log(texturePaths.Length);
         for (int i = 0; i < texturePaths.Length; i++)
         {
