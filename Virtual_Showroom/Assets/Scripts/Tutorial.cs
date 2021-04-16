@@ -35,7 +35,7 @@ public class Tutorial : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Space) || SteamVR_Actions._default.GrabPinch.GetStateUp(SteamVR_Input_Sources.Any))
+        if(Input.GetKeyDown(KeyCode.Space) || SteamVR_Actions._default.GrabGrip.GetStateUp(SteamVR_Input_Sources.Any))
         {
             if (tutorialPanel.activeSelf == true){
                 tutorialPanel.SetActive(false);
@@ -84,7 +84,7 @@ public class Tutorial : MonoBehaviour
     IEnumerator OpenTileSelectionUI()
     {
         bool btnPressed = false;
-        text.text = "Open up the TileSelection Menu by pressing the Grip button";
+        text.text = "Open up the TileSelection Menu by pressing the Menu button";
 
         while (tileSelectionUI.activeSelf == false || btnPressed == false){
             yield return null;
