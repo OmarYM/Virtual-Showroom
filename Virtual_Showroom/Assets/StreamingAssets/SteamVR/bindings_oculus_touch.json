@@ -288,7 +288,7 @@
                   }
                },
                "mode" : "button",
-               "path" : "/user/hand/left/input/grip"
+               "path" : "/user/hand/left/input/x"
             },
             {
                "inputs" : {
@@ -297,7 +297,7 @@
                   }
                },
                "mode" : "button",
-               "path" : "/user/hand/right/input/grip"
+               "path" : "/user/hand/right/input/x"
             }
          ]
       },
