@@ -88,7 +88,7 @@ public class Tutorial : MonoBehaviour
 
         while (tileSelectionUI.activeSelf == false || btnPressed == false){
             yield return null;
-            if (Input.GetKeyDown(KeyCode.A) || SteamVR_Actions._default.GrabGrip.GetStateUp(SteamVR_Input_Sources.Any)){
+            if (Input.GetKeyDown(KeyCode.A) || SteamVR_Actions._default.ToggleMenu.GetStateUp(SteamVR_Input_Sources.Any)){
                 btnPressed = true;
             }
         }

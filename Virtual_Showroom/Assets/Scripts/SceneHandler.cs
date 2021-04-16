@@ -80,7 +80,13 @@ public class SceneHandler : MonoBehaviour
             GameObject nButton = Instantiate(button, new Vector3(0, 0, 0), Quaternion.identity);
             nButton.transform.SetParent(content.transform, false);
         }
+
+        if (materials.Length > 0)
+        {
+            selectedTile = materials[0];
+        }
     }
+
 }
 
    

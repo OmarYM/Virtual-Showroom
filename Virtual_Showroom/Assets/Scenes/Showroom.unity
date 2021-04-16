@@ -60295,6 +60295,7 @@ MonoBehaviour:
   m_Script: {fileID: 1334594235}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_Entries: []
 --- !u!4 &1328832455
 Transform:
   m_ObjectHideFlags: 19
@@ -75667,7 +75668,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MenuOpenClose:
-    actionPath: /actions/default/in/GrabGrip
+    actionPath: /actions/default/in/ToggleMenu
     needsReinit: 0
   handType: 0
   canvas: {fileID: 1922464456566835965}
@@ -102495,7 +102496,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1922464456566835965}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 2
   m_Camera: {fileID: 1238050856}
@@ -103042,8 +103043,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7525063724900402768, guid: 98bbadc0dca44b942b8132e479db4ea2,
         type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525063724900402768, guid: 98bbadc0dca44b942b8132e479db4ea2,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525063724900402768, guid: 98bbadc0dca44b942b8132e479db4ea2,
+        type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -75.099976
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525063724900402772, guid: 98bbadc0dca44b942b8132e479db4ea2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7525063726076538953, guid: 98bbadc0dca44b942b8132e479db4ea2,
         type: 3}

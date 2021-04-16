@@ -144,16 +144,12 @@ public class AddTilesToPlane : MonoBehaviour
 
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
+
     IEnumerator ChangeTiles()
     {
 
         this.GetComponent<MeshRenderer>().enabled = true;
         Transform[] allChildren = GetComponentsInChildren<Transform>(true);
-
         
         Material tmat = SceneHandler.selectedTile;
 
@@ -227,6 +223,8 @@ public class AddTilesToPlane : MonoBehaviour
     
     public void PClicked()
     {
+        Tutorial.tileChanged = true;
+        
 
         StartCoroutine("ChangeTiles");
 
