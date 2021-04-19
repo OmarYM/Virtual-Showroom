@@ -85,7 +85,7 @@ public class Tutorial : MonoBehaviour
     IEnumerator OpenTileSelectionUI()
     {
         bool btnPressed = false;
-        text.text = "Open up the TileSelection Menu by pressing the Menu button";
+        text.text = "Open up the TileSelection Menu by pressing the Menu button (A or X)";
 
         while (tileSelectionUI.activeSelf == false || btnPressed == false){
             yield return null;
