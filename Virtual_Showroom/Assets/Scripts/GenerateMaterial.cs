@@ -21,7 +21,11 @@ public class GenerateMaterial : MonoBehaviour
     void Awake()
     {
         tilePaths = Directory.GetFiles(Application.dataPath.Substring(0,Application.dataPath.LastIndexOf("/")) + "/Tile_Management_Data/Tiles/", "*.json");
-        //Debug.Log(tilePaths);
+        foreach(string s in tilePaths)
+        {
+            Debug.Log(s);
+        }
+        
 
         foreach(string file in tilePaths){
             tiles.Add(readJson(file));
@@ -98,6 +102,13 @@ public class GenerateMaterial : MonoBehaviour
             }
             generatedTextures.Add(tex);
         }
+
+        Debug.Log("generated textures: ");
+        foreach(Texture2D t in generatedTextures)
+        {
+            Debug.Log(t.name);
+        }
+
         yield return null;
         StartCoroutine(GetMaterial(generatedTextures,name));
     }
@@ -126,6 +137,12 @@ public class GenerateMaterial : MonoBehaviour
         }
         Debug.Log("Material Created");
         material_list.Add(material);
+        Debug.Log("material_list: ");
+        foreach(Material m in material_list)
+        {
+            Debug.Log(m.name);
+        }
+        
         yield return null;
     }
 }

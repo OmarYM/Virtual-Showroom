@@ -56,8 +56,12 @@ public class SceneHandler : MonoBehaviour
         content = GameObject.Find("Content");
         Shader shader  = Shader.Find("UI/Default");
         selectedTile = null;
-
-
+        Debug.Log("materials: ");
+        foreach(Material m in materials)
+        {
+            Debug.Log(m.name);
+        }
+        
         for(int i = 0; i<materials.Length; i++)
         {
             Material m = materials[i];
