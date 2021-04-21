@@ -7,7 +7,7 @@ The Tile Manager Application is used to generate available Tile materials to be 
 2. Open up the application using Unity.
 3. to File>Build Settings.
 4. Click the Build button.
-5. Select where to save the build on your computer. (The build may take up to 30 minutes or longer)
+5. Select where to save the build on your computer. Make sure the build is in the same folder as the main virtual showroom build (The build may take up to 30 minutes or longer)
 6. After the build is complete go to the build folder and make sure there is a folder called Tile_Management_Data>Tiles in the root directory, if not create them.
 
 ## Using the Application
